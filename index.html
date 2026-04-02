@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quinn Ocean Explorer - Marine Life Discovery</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 40px 0;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        .header h1 {
+            font-size: 3em;
+            color: white;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header p {
+            font-size: 1.2em;
+            color: #e8f4fd;
+            opacity: 0.9;
+        }
+
+        .ocean-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .creature-card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .creature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+        }
+
+        .creature-icon {
+            font-size: 4em;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+
+        .creature-card h2 {
+            color: #2c5aa0;
+            margin-bottom: 15px;
+            font-size: 1.8em;
+            text-align: center;
+        }
+
+        .creature-card p {
+            margin-bottom: 12px;
+            color: #555;
+            line-height: 1.7;
+        }
+
+        .fact {
+            background: linear-gradient(135deg, #74b9ff, #0984e3);
+            color: white;
+            padding: 12px 18px;
+            border-radius: 15px;
+            margin: 15px 0;
+            font-style: italic;
+            border-left: 4px solid #fdcb6e;
+        }
+
+        .depth-indicator {
+            display: inline-block;
+            background: #00cec9;
+            color: white;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+
+        .wave-divider {
+            height: 50px;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 120'%3E%3Cpath d='M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z' fill='%23ffffff' opacity='0.1'/%3E%3C/svg%3E") center/cover no-repeat;
+            margin: 40px 0;
+        }
+
+        .footer {
+            text-align: center;
+            margin-top: 60px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            color: white;
+            backdrop-filter: blur(10px);
+        }
+
+        .ocean-facts {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            padding: 30px;
+            margin: 40px 0;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .ocean-facts h2 {
+            color: #2c5aa0;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 2.2em;
+        }
+
+        .facts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .mini-fact {
+            background: linear-gradient(135deg, #a29bfe, #6c5ce7);
+            color: white;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2.2em;
+            }
+            
+            .ocean-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .container {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>🌊 Quinn Ocean Explorer</h1>
+            <p>Dive deep into the mysteries of marine life and discover the wonders beneath the waves</p>
+        </header>
+
+        <div class="ocean-grid">
+            <div class="creature-card">
+                <div class="creature-icon">🐋</div>
+                <h2>Blue Whale</h2>
+                <div class="depth-indicator">Surface to 500m</div>
+                <p>The largest animal ever known to have lived on Earth, blue whales can reach lengths of up to 100 feet and weigh as much as 200 tons.</p>
+                <p>Their hearts alone can weigh as much as an automobile, and their tongue can weigh as much as an elephant!</p>
+                <div class="fact">
+                    💡 A blue whale's call can be heard by other whales from over 1,000 miles away
+                </div>
+            </div>
+
+            <div class="creature-card">
+                <div class="creature-icon">🐙</div>
+                <h2>Giant Pacific Octopus</h2>
+                <div class="depth-indicator">20m to 2000m</div>
+                <p>These intelligent cephalopods are masters of disguise, able to change color and texture to blend seamlessly with their surroundings.</p>
+                <p>With eight arms covered in powerful suction cups, they're formidable hunters in the deep Pacific waters.</p>
+                <div class="fact">
+                    💡 Octopuses have three hearts and blue blood!
+                </div>
+            </div>
+
+            <div class="creature-card">
+                <div class="creature-icon">🦈</div>
+                <h2>Great White Shark</h2>
+                <div class="depth-indicator">Surface to 1200m</div>
+                <p>The apex predator of the ocean, great whites are perfectly designed hunting machines with rows of serrated teeth and incredible speed.</p>
+                <p>They can detect a single drop of blood in 25 gallons of water and sense electrical fields from other animals.</p>
+                <div class="fact">
+                    💡 Great whites can breach the water surface when hunting, launching themselves up to 10 feet in the air
+                </div>
+            </div>
+
+            <div class="creature-card">
+                <div class="creature-icon">🐢</div>
+                <h2>Sea Turtle</h2>
+                <div class="depth-indicator">Surface to 300m</div>
+                <p>Ancient mariners that have roamed the seas for over 100 million years, sea turtles are living dinosaurs of the ocean.</p>
+                <p>They navigate thousands of miles using Earth's magnetic field, returning to the same beaches where they were born to lay their eggs.</p>
+                <div class="fact">
+                    💡 Some sea turtles can hold their breath for up to 7 hours underwater
+                </div>
+            </div>
+
+            <div class="creature-card">
+                <div class="creature-icon">🪼</div>
+                <h2>Moon Jellyfish</h2>
+                <div class="depth-indicator">Surface to 40m</div>
+                <p>Graceful and translucent, moon jellies drift through the ocean currents like underwater ghosts, pulsing rhythmically through the water.</p>
+                <p>Despite having no brain, heart, or blood, they've survived for over 500 million years.</p>
+                <div class="fact">
+                    💡 Jellyfish are 95% water and have been to space!
+                </div>
+            </div>
+
+            <div class="creature-card">
+                <div class="creature-icon">🐠</div>
+                <h2>Clownfish</h2>
+                <div class="depth-indicator">1m to 12m</div>
+                <p>These vibrant fish live in perfect symbiosis with sea anemones, immune to the anemone's stinging tentacles that protect them from predators.</p>
+                <p>All clownfish are born male and can change to female if needed for their social group!</p>
+                <div class="fact">
+                    💡 Clownfish talk to each other through popping and clicking sounds
+                </div>
+            </div>
+        </div>
+
+        <div class="wave-divider"></div>
+
+        <div class="ocean-facts">
+            <h2>🌊 Amazing Ocean Facts</h2>
+            <div class="facts-grid">
+                <div class="mini-fact">
+                    We've explored less than 5% of our oceans
+                </div>
+                <div class="mini-fact">
+                    The ocean produces over 70% of Earth's oxygen
+                </div>
+                <div class="mini-fact">
+                    94% of life on Earth is aquatic
+                </div>
+                <div class="mini-fact">
+                    The deepest part is the Mariana Trench at 36,200 feet
+                </div>
+                <div class="mini-fact">
+                    Ocean currents move 100 times more water than all rivers
+                </div>
+                <div class="mini-fact">
+                    There are underwater waterfalls and rivers in the ocean
+                </div>
+            </div>
+        </div>
+
+        <footer class="footer">
+            <h3>🐚 Keep Exploring</h3>
+            <p>The ocean holds countless mysteries waiting to be discovered. Every dive reveals new wonders, every wave carries ancient secrets, and every creature tells a story millions of years in the making.</p>
+            <br>
+            <p><em>Created with 💙 for ocean lovers everywhere</em></p>
+        </footer>
+    </div>
+</body>
+</html>
